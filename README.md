@@ -1,11 +1,8 @@
 # Compile
 
-Firstly clone SDL3 `git clone https://github.com/libsdl-org/SDL.git vendored/SDL`.
-and SDL3_ttf: `git clone https://github.com/libsdl-org/SDL_ttf.git vendored/SDL_ttf`
-
-Then, compile with CMake:
+CMake fetches all requirements automatically. (SDL3, SDL3_ttf)
 
 ```
-cmake -S . -B build
-cmake --build build
+cmake -S . -B build -DFETCHCONTENT_BASE_DIR="$PWD/vendored/_deps"
+cmake --build build -j $(nproc)
 ```
