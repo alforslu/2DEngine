@@ -6,7 +6,8 @@ namespace core::systems {
 class RenderSystem {
   private:
     SDL_Renderer *renderer;
-    SDL_Texture *white_pixel_texture;
+    SDL_Texture *white_pixel_texture = nullptr;
+    SDL_Texture *disk_texture = nullptr;
 
   public:
     RenderSystem(SDL_Renderer *renderer);

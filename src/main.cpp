@@ -1,3 +1,4 @@
+#include "systems/update_collision.hpp"
 #include "systems/update_controller.hpp"
 #include "systems/update_input.hpp"
 #define SDL_MAIN_USE_CALLBACKS
@@ -6,6 +7,7 @@
 #include "engine.hpp"
 #include "input/state.hpp"
 #include "registry.hpp"
+#include "shapes.hpp"
 #include "systems/render.hpp"
 #include "systems/update_movement.hpp"
 
@@ -33,6 +35,7 @@ struct AppState {
     Uint64 last_time = 0;
 
     ~AppState() {
+        render_system.reset();
         if (window) {
             SDL_DestroyWindow(window);
         }
@@ -70,18 +73,19 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
         std::make_unique<core::systems::RenderSystem>(state->renderer);
 
     // NOTE: TEMPORARY TESTING SETUP
-    core::EntityID id = state->registry.create_entity();
-    state->registry.add_component(
-        id, core::TransformComponent{10, 500, 20, 20, 45});
-    state->registry.add_component(id, core::ColorComponent{255, 0, 0, 255});
-    state->registry.add_component(id, core::VelocityComponent{30, -30});
+    core::EntityID id = core::create_rectangle(state->registry, 10, 100, 20, 20,
+                                               {255, 0, 0, 255});
+    state->registry.add_component(id, core::VelocityComponent{0, 0});
+    state->registry.add_component(id, core::ColliderComponent{});
 
-    id = state->registry.create_entity();
-    state->registry.add_component(id,
-                                  core::TransformComponent{10, 10, 20, 20, 0});
-    state->registry.add_component(id, core::ColorComponent{0, 255, 0, 255});
+    id = core::create_rectangle(state->registry, 10, 10, 20, 20,
+                                {0, 255, 0, 255});
     state->registry.add_component(id, core::SpeedComponent{30});
     state->registry.add_component(id, core::InputComponent{});
+    state->registry.add_component(id, core::ColliderComponent{});
+
+    id = core::create_oval(state->registry, 20, 20, 15, 20, {255, 0, 255, 255});
+
     // NOTE: TESTING END
 
     return SDL_APP_CONTINUE;
@@ -99,9 +103,14 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     core::systems::update_input(state->registry, state->input_state);
     core::systems::update_controller(state->registry, dt);
     core::systems::update_movement(state->registry, dt);
+    std::vector<core::EntityID> temp_objects =
+        core::systems::update_collision(state->registry);
 
     // ----- RENDER -----
     state->render_system->draw(state->registry);
+
+    // ----- REMOVE TEMPORARY ENTITIES -----
+    state->registry.destroy_entities(temp_objects);
 
     // ----- RESET INPUT -----
     state->input_state.new_frame();

@@ -10,9 +10,10 @@ struct TransformComponent {
     int z = 0;
 };
 
+enum class ShapeType { Rectangle, Oval, Triangle };
 
 struct ShapeComponent {
-
+    ShapeType type = ShapeType::Rectangle;
 };
 
 struct VelocityComponent {

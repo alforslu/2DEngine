@@ -31,7 +31,7 @@ set(SDLTTF_VENDORED OFF)
 FetchContent_MakeAvailable(SDL3 SDL3_ttf)
 
 # Create game executable target as usual
-add_executable(2DECS src/main.cpp src/registry.cpp src/systems/render.cpp src/systems/update_movement.cpp src/systems/update_controller.cpp src/systems/update_input.cpp)
+add_executable(2DECS src/main.cpp src/registry.cpp src/shapes.cpp src/systems/render.cpp src/systems/update_movement.cpp src/systems/update_controller.cpp src/systems/update_input.cpp src/systems/update_collision.cpp)
 
 target_include_directories(2DECS PRIVATE include)
 
