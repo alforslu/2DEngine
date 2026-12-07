@@ -23,6 +23,7 @@ class Registry {
     // TODO: Garbage collect entities without components?
     EntityID create_entity();
     void destroy_entity(EntityID id);
+    void destroy_entities(const std::vector<EntityID> &ids);
 
     // Component management templates
     template <typename T> void add_component(EntityID id, T component) {

@@ -21,4 +21,10 @@ void Registry::destroy_entity(EntityID id) {
     reuse_ids.push(id);
 }
 
+void Registry::destroy_entities(const std::vector<EntityID> &ids) {
+    for (EntityID id : ids) {
+        destroy_entity(id);
+    }
+}
+
 } // namespace core
