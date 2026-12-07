@@ -7,6 +7,12 @@ struct TransformComponent {
     float x, y;
     float width, height;
     float angle;
+    int z = 0;
+};
+
+
+struct ShapeComponent {
+
 };
 
 struct VelocityComponent {
@@ -26,6 +32,11 @@ struct InputComponent {
     float move_y = 0;
     bool jump = true;
     bool fire = true;
+};
+
+struct ColliderComponent {
+    // Collision type
+    // Bitmask for collisions
 };
 
 // Others:
